@@ -1,0 +1,249 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #202b40;
+}
+.topbar {
+    background: #17243b;
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h2 { margin: 0 0 5px; }
+.topbar p { margin: 0; color: #c1cce0; }
+.status {
+    background: #176b50;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 20px;
+    padding: 22px;
+    max-width: 1600px;
+    margin: auto;
+}
+.sidebar, .workspace {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 15px #17243b10;
+}
+.sidebar { align-self: start; }
+h3 { margin-top: 0; }
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d7ddea;
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+}
+textarea { resize: vertical; min-height: 75px; }
+button {
+    border: 0;
+    padding: 12px 16px;
+    border-radius: 7px;
+    background: #365bd8;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { opacity: .9; }
+button:disabled { opacity: .5; cursor: wait; }
+#createSession { width: 100%; margin-top: 18px; }
+.secondary { background: #e9eefb; color: #2948a7; }
+.report { background: #147b59; }
+#sessionsList { margin-top: 12px; }
+.session-item {
+    padding: 11px;
+    border: 1px solid #e1e6ef;
+    border-radius: 7px;
+    margin-top: 8px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.session-item:hover { background: #f1f4fc; }
+.workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.workspace-heading p { color: #758097; font-size: 13px; }
+.conversation {
+    height: 390px;
+    overflow-y: auto;
+    border: 1px solid #e1e6ef;
+    border-radius: 9px;
+    padding: 18px;
+    background: #f8f9fc;
+}
+.empty { text-align: center; padding: 110px 10px; color: #8490a5; }
+.message {
+    max-width: 78%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.customer { background: #e7edfa; margin-right: auto; }
+.agent { background: #dff4e9; margin-left: auto; }
+.message strong { display: block; font-size: 12px; margin-bottom: 6px; }
+.controls { display: flex; gap: 10px; margin-top: 15px; }
+.controls textarea { min-height: 48px; }
+.controls button { min-width: 170px; }
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+.report-panel {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #e1e6ef;
+    border-radius: 9px;
+    background: #fafbfe;
+}
+#reportContent { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+hr { border: 0; border-top: 1px solid #e4e8f0; margin: 22px 0; }
+@media(max-width: 850px) {
+    .layout { grid-template-columns: 1fr; padding: 12px; }
+    .controls { flex-direction: column; }
+    .controls button { width: 100%; }
+    .workspace-heading { align-items: flex-start; }
+}
+
+
+/* AI Coaching Report */
+.ai-report-summary {
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.ai-report-summary h3 {
+    margin: 0 0 8px;
+}
+
+.ai-report-summary p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.ai-report-section {
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid var(--border-color, #dddddd);
+    border-radius: 9px;
+}
+
+.ai-report-section h4 {
+    margin: 0 0 12px;
+}
+
+.ai-report-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.ai-report-row:last-child {
+    border-bottom: none;
+}
+
+.ai-report-row strong {
+    flex: 1 1 140px;
+}
+
+.ai-report-row span {
+    flex: 2 1 180px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* =====================================
+   FINAL AI COACHING REPORT DESIGN
+===================================== */
+
+.report-panel {
+    margin-top: 24px;
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid #e2e8f0;
+}
+
+.report-panel h3 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.ai-report-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ai-report-section {
+    padding: 18px;
+    margin: 14px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.ai-report-section h4 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.ai-report-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ai-report-row:last-child {
+    border-bottom: none;
+}
+
+#reportContent,
+#performanceContent,
+#knowledgeContent {
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .report-panel {
+        padding: 14px;
+    }
+
+    .ai-report-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+

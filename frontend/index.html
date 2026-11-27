@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Coaching Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>AI Support Coach</h1>
+            <p>Customer Support Coaching Assistant</p>
+        </div>
+        <span class="status"><i></i> Backend Connected</span>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Session Configuration</h2>
+            <p>Configure a customer support session to begin.</p>
+        </section>
+
+        <section class="panel">
+            <h3>1. Select Session Mode</h3>
+            <div class="mode-grid">
+                <button class="mode active" data-mode="simulator">Simulator Mode</button>
+                <button class="mode" data-mode="manual">Manual Mode</button>
+                <button class="mode" data-mode="replay">Replay Mode</button>
+            </div>
+
+            <form id="sessionForm">
+                <input type="hidden" id="mode" value="simulator">
+
+                <h3>2. Session Details</h3>
+
+                <label for="product">Product Context</label>
+                <input id="product" required
+                    placeholder="Example: E-commerce shopping platform">
+
+                <label for="scenario">Customer Scenario</label>
+                <textarea id="scenario" required
+                    placeholder="Describe the customer's issue"></textarea>
+
+                <div id="simulatorFields">
+                    <label for="persona">Customer Persona</label>
+                    <input id="persona" placeholder="Example: Angry customer">
+
+                    <label for="emotion">Emotional Progression</label>
+                    <input id="emotion" placeholder="Example: Frustrated to calm">
+                </div>
+
+                <div id="replayFields" class="hidden">
+                    <label for="transcript">Previous Conversation Transcript</label>
+                    <textarea id="transcript"
+                        placeholder="Paste the previous conversation here"></textarea>
+                </div>
+
+                <button class="primary" type="submit" id="createBtn">
+                    Create Session
+                </button>
+                <p id="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel result hidden" id="result">
+            <h3>Session Created Successfully</h3>
+            <p><strong>Session ID:</strong></p>
+            <code id="sessionId"></code>
+            <p id="sessionMode"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h3>3. Saved Sessions</h3>
+                    <p>Previously created support sessions</p>
+                </div>
+                <button class="secondary" id="refreshBtn">Refresh</button>
+            </div>
+            <div id="sessionsList">Loading sessions...</div>
+        </section>
+    </main>
+
+    <footer>AI Customer Support Coaching Assistant | Development Version</footer>
+    <script type="module" src="js/app.js"></script>
+    <script src="js/session-integration.js"></script>
+</body>
+</html>

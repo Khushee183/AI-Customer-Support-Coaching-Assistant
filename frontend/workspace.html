@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Coach | Workspace</title>
+    <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h2>AI Customer Support Coach</h2>
+            <p>Intelligent Agent Coaching Workspace</p>
+        </div>
+        <span class="status">Backend Connected</span>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <h3>Session Configuration</h3>
+
+            <label>Session Mode</label>
+            <select id="mode">
+                <option value="simulator">Simulator Mode</option>
+                <option value="manual">Manual Mode</option>
+                <option value="replay">Replay Mode</option>
+            </select>
+
+            <label>Product Context</label>
+            <textarea id="product" placeholder="Describe the product or service"></textarea>
+
+            <label>Customer Scenario</label>
+            <textarea id="scenario" placeholder="Describe the customer issue"></textarea>
+
+            <label>Customer Persona</label>
+            <input id="persona" placeholder="Example: Frustrated customer">
+
+            <label>Emotional Progression</label>
+            <input id="emotion" placeholder="Example: Frustrated to satisfied">
+
+            <label>Replay Transcript (Replay mode)</label>
+            <textarea id="transcript" placeholder='[{"role":"customer","content":"I need help"},{"role":"agent","content":"How can I help?"}]'></textarea>
+
+            <button id="createSession">Create Session</button>
+
+            <hr>
+            <h3>Saved Sessions</h3>
+            <button class="secondary" id="refreshSessions">Refresh Sessions</button>
+            <div id="sessionsList"></div>
+        </aside>
+
+        <section class="workspace">
+            <div class="workspace-heading">
+                <div>
+                    <h2>Live Conversation</h2>
+                    <p id="sessionStatus">Create or select a session to begin.</p>
+                </div>
+                <button class="secondary" id="loadMessages">Load History</button>
+            </div>
+
+            <div id="conversation" class="conversation">
+                <div class="empty">
+                    <h3>Welcome to your Coaching Workspace</h3>
+                    <p>Your conversation will appear here.</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <textarea id="agentMessage" placeholder="Type agent response here..."></textarea>
+                <button id="sendMessage">Send Agent Message</button>
+            </div>
+
+            <div class="action-bar">
+                <button id="simulatorNext" class="secondary">Generate Customer Message</button>
+                <button id="replayNext" class="secondary">Next Replay Message</button>
+                <button id="coachingReport" class="report">Generate Coaching Report</button>
+            </div>
+
+            <section class="report-panel">
+                <h3>AI Coaching Report</h3>
+                <div id="reportContent">Your coaching report will appear here.</div>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/session-integration.js"></script>
+    <script src="js/workspace.js"></script>
+</body>
+</html>
