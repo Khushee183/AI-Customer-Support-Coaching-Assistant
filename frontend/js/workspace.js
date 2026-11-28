@@ -45,36 +45,53 @@ async function loadMessages() {
 }
 
 async function refreshSessions() {
-    const result = await SessionAPI.getSessions();
-    const sessions = Array.isArray(result)
-        ? result
-        : (result.sessions || result.items || []);
+    try {
+        const result = await SessionAPI.getSessions();
 
-    $("sessionsList").innerHTML = "";
+        const sessions = Array.isArray(result)
+            ? result
+            : (result.sessions || result.items || []);
 
-    sessions.forEach(session => {
-        const id = session.session_id || session.id;
-        if (!id) return;
+        $("sessionsList").innerHTML = "";
 
-        const item = document.createElement("div");
-        item.className = "session-item";
+        sessions.forEach(session => {
+            const id = session.session_id || session.id;
+            if (!id) return;
 
-        const title = document.createElement("strong");
-        title.textContent = session.mode || "Session";
+            const item = document.createElement("div");
+            item.className = "session-item";
 
-        const detail = document.createElement("div");
-        detail.textContent = id;
+            const title = document.createElement("strong");
+            title.textContent = session.mode || "Session";
 
-        item.append(title, detail);
-        item.addEventListener("click", async () => {
-            activeSessionId = id;
-            activeMode = session.mode;
-            $("mode").value = activeMode || "manual";
-            await loadMessages();
+            const detail = document.createElement("div");
+            detail.textContent = id;
+
+            item.append(title, detail);
+
+            item.addEventListener("click", async () => {
+                try {
+                    activeSessionId = id;
+                    activeMode = session.mode;
+                    $("mode").value = activeMode || "manual";
+
+                    $("sessionStatus").textContent =
+                        "Loading session: " + id;
+
+                    await loadMessages();
+
+                    $("sessionStatus").textContent =
+                        "Session loaded: " + id;
+                } catch (error) {
+                    showError(error);
+                }
+            });
+
+            $("sessionsList").appendChild(item);
         });
-
-        $("sessionsList").appendChild(item);
-    });
+    } catch (error) {
+        showError(error);
+    }
 }
 
 $("createSession").addEventListener("click", async () => {
@@ -147,20 +164,17 @@ $("sendMessage").addEventListener("click", async () => {
 
 $("simulatorNext").addEventListener("click", async () => {
     try {
-        if (!activeSessionId) throw new Error("Select a session first.");
+        if (!activeSessionId) {
+            throw new Error("Select a session first.");
+        }
+
         if (activeMode !== "simulator") {
             throw new Error("Select a Simulator Mode session.");
         }
 
-        const result = await SessionAPI.nextSimulatorTurn(activeSessionId);
-        if (result.customer && result.customer.customer_message) {
-            addMessage({
-                role: "customer",
-                content: result.customer.customer_message
-            });
-        } else {
-            await loadMessages();
-        }
+        await SessionAPI.nextSimulatorTurn(activeSessionId);
+        await loadMessages();
+
     } catch (error) {
         showError(error);
     }
@@ -168,127 +182,21 @@ $("simulatorNext").addEventListener("click", async () => {
 
 $("replayNext").addEventListener("click", async () => {
     try {
-        if (!activeSessionId) throw new Error("Select a session first.");
+        if (!activeSessionId) {
+            throw new Error("Select a session first.");
+        }
+
         if (activeMode !== "replay") {
             throw new Error("Select a Replay Mode session.");
         }
 
-        const result = await SessionAPI.nextReplayTurn(activeSessionId);
+        await SessionAPI.nextReplayTurn(activeSessionId);
+        await loadMessages();
 
-        if (result.replay_message) {
-            addMessage(result.replay_message);
-        } else if (result.status === "completed") {
-            alert("Replay completed.");
-        }
     } catch (error) {
         showError(error);
     }
 });
-
-
-function reportLabel(key) {
-    return String(key)
-        .replace(/_/g, " ")
-        .replace(/\b\w/g, char => char.toUpperCase());
-}
-
-function appendReportValue(parent, label, value) {
-    if (value === null || value === undefined) return;
-
-    if (typeof value === "object") {
-        const section = document.createElement("section");
-        section.className = "ai-report-section";
-
-        const heading = document.createElement("h4");
-        heading.textContent = label;
-        section.appendChild(heading);
-
-        if (Array.isArray(value)) {
-            if (!value.length) {
-                const empty = document.createElement("p");
-                empty.textContent = "No information available.";
-                section.appendChild(empty);
-            } else {
-                value.forEach((item, index) => {
-                    appendReportValue(
-                        section,
-                        "Item " + (index + 1),
-                        item
-                    );
-                });
-            }
-        } else {
-            Object.entries(value).forEach(([key, item]) => {
-                appendReportValue(section, reportLabel(key), item);
-            });
-        }
-
-        parent.appendChild(section);
-        return;
-    }
-
-    const row = document.createElement("div");
-    row.className = "ai-report-row";
-
-    const title = document.createElement("strong");
-    title.textContent = label;
-
-    const content = document.createElement("span");
-    content.textContent = String(value);
-
-    row.append(title, content);
-    parent.appendChild(row);
-}
-
-function renderCoachingReport(result) {
-    const container = $("reportContent");
-    container.innerHTML = "";
-
-    const report = result.coaching_report ?? result.coaching;
-
-    const summary = document.createElement("div");
-    summary.className = "ai-report-summary";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Coaching Analysis";
-
-    const message = document.createElement("p");
-    message.textContent =
-        "AI analysis of the completed customer support conversation.";
-
-    summary.append(heading, message);
-    container.appendChild(summary);
-
-    if (report !== undefined && report !== null) {
-        if (typeof report === "string") {
-            const content = document.createElement("p");
-            content.textContent = report;
-            container.appendChild(content);
-        } else {
-            appendReportValue(container, "Coaching Results", report);
-        }
-    } else {
-        const notice = document.createElement("p");
-        notice.textContent = "No coaching details were returned by the API.";
-        container.appendChild(notice);
-    }
-
-    if (result.knowledge_base_used !== undefined) {
-        appendReportValue(
-            container,
-            "Knowledge Base Used",
-            result.knowledge_base_used
-        );
-    }
-
-    if (result.conversation_messages !== undefined) {
-        appendReportValue(
-            container,
-            "Conversation Messages",
-            result.conversation_messages
-        );
-    }
-}
 
 $("coachingReport").addEventListener("click", async () => {
     try {
